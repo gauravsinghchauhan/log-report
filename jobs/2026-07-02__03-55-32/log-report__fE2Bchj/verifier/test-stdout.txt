@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+collected 3 items
+
+../tests/test_outputs.py FFF                                             [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_report_exists ______________________________
+
+    def test_report_exists():
+        """The agent produced the primary report file."""
+>       assert Path("/app/report.json").exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+E        +      where PosixPath('/app/report.json') = Path('/app/report.json')
+
+/tests/test_outputs.py:7: AssertionError
+_____________________ test_report_content_matches_the_log ______________________
+
+    def test_report_content_matches_the_log():
+        """The report contains the expected summary values."""
+        report_path = Path("/app/report.json")
+>       assert report_path.stat().st_size > 0, "report.json is empty"
+               ^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/app/report.json')
+
+    def stat(self, *, follow_symlinks=True):
+        """
+        Return the result of the stat() system call on this path, like
+        os.stat() does.
+        """
+>       return os.stat(self, follow_symlinks=follow_symlinks)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/usr/local/lib/python3.12/pathlib.py:840: FileNotFoundError
+__________________________ test_artifact_alias_exists __________________________
+
+    def test_artifact_alias_exists():
+        """The task artifact path used by the task metadata is also populated."""
+>       assert Path("/app/out.json").exists(), "no out.json artifact found"
+E       AssertionError: no out.json artifact found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/out.json').exists
+E        +      where PosixPath('/app/out.json') = Path('/app/out.json')
+
+/tests/test_outputs.py:27: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_exists - AssertionError: no repo...
+FAILED ../tests/test_outputs.py::test_report_content_matches_the_log - FileNo...
+FAILED ../tests/test_outputs.py::test_artifact_alias_exists - AssertionError:...
+============================== 3 failed in 0.04s ===============================

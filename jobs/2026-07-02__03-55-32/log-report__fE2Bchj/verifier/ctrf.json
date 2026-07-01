@@ -1,0 +1,10 @@
+{
+  "results": {
+    "toolName": "pytest",
+    "summary": {
+      "passed": 0,
+      "failed": 3,
+      "skipped": 0
+    }
+  }
+}
